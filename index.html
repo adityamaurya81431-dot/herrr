@@ -1076,7 +1076,7 @@ EctoAditya ❤️
   function prevShayari() { sIdx = (sIdx - 1 + shayaris.length) % shayaris.length; renderShayari(); }
   renderShayari();
 
-  /* ---------- Bucket List ---------- */
+  /* ---------- Bucket List (Fresh Key: v2) ---------- */
   const bucketItems = [
     "Saath mein late-night long drive & ice cream 🍦",
     "Ek solo-couple trip to mountains ⛰️",
@@ -1084,7 +1084,7 @@ EctoAditya ❤️
     "Aapke dental clinic ki grand opening celebrate karna 🦷✨",
     "8th, 10th, aur 50th anniversary saath manana 💍"
   ];
-  const savedDone = JSON.parse(localStorage.getItem('anniv_bucket') || '[]');
+  const savedDone = JSON.parse(localStorage.getItem('anniv_bucket_v2') || '[]');
   const bDiv = document.getElementById('bucket-list');
   bucketItems.forEach((txt, i) => {
     const d = document.createElement('div');
@@ -1095,7 +1095,7 @@ EctoAditya ❤️
       const idx = savedDone.indexOf(i);
       if (idx > -1) { savedDone.splice(idx, 1); d.firstChild.textContent = '⬜'; }
       else { savedDone.push(i); d.firstChild.textContent = '✅'; launchFireworks(); }
-      localStorage.setItem('anniv_bucket', JSON.stringify(savedDone));
+      localStorage.setItem('anniv_bucket_v2', JSON.stringify(savedDone));
     };
     bDiv.appendChild(d);
   });
